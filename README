@@ -1,0 +1,36 @@
+Allows interacting with OpenAI Model (gpt-4o) for inferencing/prompting using Spring Boot 3.X with Langchain4j framework
+RAG was used to provide LLM access to domain specific knowledge of latest stock quarterly earning information from 2025, from external source.
+Without RAG (Retrieval-Augmented Generation), LLM won't be able to answer anything correctly based on data it was trained on. 
+This example utilizes LangChain's Easy RAG which does not require selecting any embedding model.
+With RAG in place, a query is performed first in the vector database, if it finds any results, the relevant information is sent to LLM along
+with the user prompt and LLM now have access to the information it needs to provide correct response.  
+
+Pre-Req:
+Java 17 
+Spring Boot 3.X and Langchain4j framework
+Free API key from https://financialmodelingprep.com (for latest stock information-just register in that site)
+
+Steps:
+1. Downlaod project from repo.
+2. Add OpenAI API key in application.properties. Better to use environment variable and read the value from there. You can get api key from OpenAI web site. 
+3. Run Spring Boot application EasyragdemoApplication.java from IDE or terminal.
+
+Watch application logging for:
+2025-08-16T11:35:22.371-04:00  INFO 1494 --- [easyragdemo] [           main] c.e.easyragdemo.config.RagConfiguration  : Loading 1 documents to vector store
+2025-08-16T11:35:27.240-04:00  INFO 1494 --- [easyragdemo] [           main] c.e.easyragdemo.config.RagConfiguration  : Done loading to vector store
+2025-08-16T11:35:27.329-04:00  INFO 1494 --- [easyragdemo] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+
+
+Access endpoint from postman or browser
+
+User: http://localhost:8080/chat?userMessage=Apple's 2025 third quarter revenue
+Agent: Apple's revenue for the fiscal third quarter of 2025 was $94.0 billion.
+
+Which is corerct and is coming from the document loaded via RAG. 
+
+Without RAG, same prompt produced the following response from LLM:
+
+I'm unable to provide real-time data or future predictions, so I don't have information on Apple's third-quarter revenue for 2025. For up-to-date financial performance, you may want to check Apple's official investor relations page or look at financial news sources closer to that time.
+
+I think now you know how important RAG is to LLM!
+
